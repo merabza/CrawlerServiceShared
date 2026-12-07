@@ -20,13 +20,13 @@ public sealed class CrawlerServiceApiClient : ReCounterApiClient
     {
     }
 
-    public ValueTask<Result> RunBatch(string batchName, int newPartsCreateLimit, int progressDelaySeconds,
-        CancellationToken cancellationToken = default)
+    public ValueTask<Result> RunBatch(string batchName, ECrawlMode crawlMode, int newPartsCreateLimit,
+        int progressDelaySeconds, CancellationToken cancellationToken = default)
     {
         return PostAsync(
             CrawlerServiceApiRoutes.CrawlerRoute.CrawlerBase + CrawlerServiceApiRoutes.CrawlerRoute.RunBatch +
-            "/?batchName=" + Uri.EscapeDataString(batchName) + "&newPartsCreateLimit=" + newPartsCreateLimit +
-            "&progressDelaySeconds=" + progressDelaySeconds, cancellationToken);
+            "/?batchName=" + Uri.EscapeDataString(batchName) + "&crawlMode=" + crawlMode + "&newPartsCreateLimit=" +
+            newPartsCreateLimit + "&progressDelaySeconds=" + progressDelaySeconds, cancellationToken);
     }
 
     public Task<Result<CrawlerPreCheckResult>> PreCheck(string name, string? pageAddress,
