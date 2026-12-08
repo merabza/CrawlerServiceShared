@@ -9,5 +9,8 @@
         <Project Path="../SystemTools/SystemTools.ReCounterContracts/SystemTools.ReCounterContracts.csproj" />
         <Project Path="../SystemTools/SystemTools.SystemToolsShared/SystemTools.SystemToolsShared.csproj" />
     </Folder>
+    <Folder Name="/Tests/">
+        <Project Path="CrawlerServiceShared.Contracts.Tests/CrawlerServiceShared.Contracts.Tests.csproj" />
+    </Folder>
     <Project Path="CrawlerServiceShared.Contracts/CrawlerServiceShared.Contracts.csproj" />
 </Solution>
