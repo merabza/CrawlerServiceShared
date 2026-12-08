@@ -34,4 +34,11 @@ public static class CrawlerServiceErrors
     {
         return Error.NotFound(nameof(StartPointNotFound), $"Start point {startPoint} for task id {taskId} not found");
     }
+
+    public static Error InvalidStartPoint(string? startPoint)
+    {
+        return new Error(nameof(InvalidStartPoint),
+            $"Start point {startPoint} is not a valid address: it must start with http:// or https://",
+            ErrorType.Validation);
+    }
 }
